@@ -1,7 +1,20 @@
 [
     {
-       "title": "Birthday",
-       "date": "03.11.2026",
+        "title": "no wi-fi",
+        "date": "24.11.2026",
+        "media": [],
+        "text": "Great, the internet cables broke and now I'm without Wi-Fi until end of the week. Well, all that's left is to draw offline and play some games that's on my laptop"
+    },
+    {
+        "title": "Happy birthday Nagi :3",
+        "date": "23.11.2026",
+        "media": [
+            "assets/nagibirthday26.png"
+        ]
+    },
+    {
+        "title": "Birthday :3",
+        "date": "03.11.2026",
         "media": [
             "assets/birthday.png"
         ],

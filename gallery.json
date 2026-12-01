@@ -1,6 +1,21 @@
 [
     {
-        "title": "Pawwed",
+        "title": "Happy birthday Nagi :3",
+        "date": "23.11.2026",
+        "media": [
+            "assets/nagibirthday26.png"
+        ]
+    },
+    {
+        "title": "Zeri aristocrat",
+        "date": "10.11.2026",
+        "media": [
+            "assets/zeriaristocrat.png"
+        ],
+        "text": "Fun fact, Zeri is canonically from an aristocratic family. Rich kitty."
+    },
+    {
+        "title": "pawwed",
         "date": "05.11.2026",
         "media": [
             "assets/pawwed.png"
@@ -8,15 +23,15 @@
         "text": "Remember, if you have furry friend, they might just paw you when you're speaking to make you shut up."
     },
     {
-        "title": "Birthday",
+        "title": "Birthday :3",
         "date": "03.11.2026",
         "media": [
             "assets/birthday.png"
         ],
-        "text": "It's my birthday. I'm 1 year older now :3"
+        "text": "It's my birthday, I'm 1 year older now :3"
     },
     {
-        "title": "Silly",
+        "title": "Silly :3",
         "date": "02.11.2026",
         "media": [
             "assets/silly.png"
@@ -45,7 +60,7 @@
         "media": [
             "assets/renkeytar.png"
         ],
-        "text": "Today I decided to relax and draw something simpler.Fun fact: Ren can play the keytar."
+        "text": "Today I decided to relax and draw something simpler. Fun fact: Ren can play the keytar."
     },
     {
         "title": "Zeri's pawb",
