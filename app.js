@@ -88,6 +88,131 @@ const loadContentFeed = async (container) => {
     }
 };
 
+const setupRandomMessages = async () => {
+    const windows = document.querySelectorAll("[data-random-message]");
+    if (!windows.length) return;
+
+    const source = windows[0].dataset.source || "sidebar-messages.json";
+    try {
+        const response = await fetch(source, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load ${source}`);
+        const messages = await response.json();
+        const usableMessages = Array.isArray(messages)
+            ? messages.filter((message) => typeof message === "string" && message.trim())
+            : [];
+        if (!usableMessages.length) throw new TypeError(`${source} must contain an array of messages`);
+
+        const message = usableMessages[Math.floor(Math.random() * usableMessages.length)];
+        windows.forEach((window) => {
+            const text = window.querySelector(".message-window-text");
+            if (text) text.textContent = message;
+        });
+    } catch (error) {
+        console.warn("Could not load sidebar messages", error);
+    }
+};
+
+const TERMINAL_ROUTES = {
+    home: "index.html",
+    index: "index.html",
+    about: "about.html",
+    gallery: "gallery.html",
+    fanart: "fanart.html",
+    "fan art": "fanart.html",
+    fanarts: "fanart.html",
+    albums: "albums.html",
+};
+
+const TERMINAL_EASTER_EGGS = new Map([
+    ["papyrus, i burnt the water", "sans how the fuck did you burn the water?"],
+    ["ultrakill", "mankind is dead. blood is fuel. hell is full."],
+    ["konami", "↑ ↑ ↓ ↓ ← → ← → B A"],
+    ["lumi", "meow :3 *purrs*"],
+    ["zeri", "too rich kitty"],
+    ["nicu", ":3"],
+    ["rm -rf /", "nice try."],
+    ["rickroll", "never gonna give you up, never gonna let you down~"],
+    ["he sacrificed", "THE ROOOK!!!"],
+    ["en passant", "is this even legal??"],
+]);
+
+const appendTerminalEntry = (history, className, text) => {
+    const entry = create("p", className);
+    if (className === "terminal-command") {
+        entry.append(create("span", "terminal-prompt", ">"));
+    }
+    entry.append(document.createTextNode(text));
+    history.append(entry);
+    history.scrollTop = history.scrollHeight;
+};
+
+const setupTerminal = () => {
+    document.querySelectorAll(".message-window").forEach((terminal) => {
+        const form = terminal.querySelector(".terminal-form");
+        const input = terminal.querySelector(".terminal-input");
+        const history = terminal.querySelector(".terminal-history");
+        if (!form || !input || !history) return;
+
+        input.addEventListener("input", () => {
+            input.value = input.value.toLowerCase();
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const command = input.value.trim();
+            const normalized = command.toLowerCase().replace(/\s+/g, " ");
+            input.value = "";
+            appendTerminalEntry(history, "terminal-command", command || "");
+
+            if (!command) return;
+
+            if (normalized === "clear") {
+                history.replaceChildren();
+                return;
+            }
+
+            if (normalized === "help") {
+                [
+                    "commands:",
+                    "help — show this list",
+                    "time — show your local time",
+                    "go <page> — open a site page",
+                    "clear — clear terminal history",
+                    "pages: home, about, gallery, fanart, albums",
+                ].forEach((line) => appendTerminalEntry(history, "terminal-response", line));
+                return;
+            }
+
+            if (normalized === "time") {
+                const time = new Intl.DateTimeFormat(undefined, {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                }).format(new Date());
+                appendTerminalEntry(history, "terminal-response", `local time: ${time}`);
+                return;
+            }
+
+            const easterEgg = TERMINAL_EASTER_EGGS.get(normalized);
+            if (easterEgg) {
+                appendTerminalEntry(history, "terminal-response", easterEgg);
+                return;
+            }
+
+            const routeMatch = normalized.match(/^(?:go|open|cd)\s+(.+)$/);
+            const page = routeMatch?.[1] || normalized;
+            const destination = TERMINAL_ROUTES[page];
+            if (destination) {
+                appendTerminalEntry(history, "terminal-response", `opening ${page}…`);
+                window.setTimeout(() => { window.location.href = destination; }, 180);
+                return;
+            }
+
+            appendTerminalEntry(history, "terminal-response", `unknown command: ${command}. Type help.`);
+        });
+    });
+};
+
 const formatTime = (seconds) => {
     const safeSeconds = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
     const minutes = Math.floor(safeSeconds / 60);
@@ -293,6 +418,8 @@ document.addEventListener("DOMContentLoaded", () => {
     setupTheme();
     setupMotion();
     setupModal();
+    setupRandomMessages();
+    setupTerminal();
     document.querySelectorAll("[data-feed]").forEach(loadContentFeed);
     document.querySelectorAll("[data-albums]").forEach(loadAlbums);
 });

@@ -17,14 +17,14 @@
             <a class="cool-button" href="index.html">Home</a>
             <a class="cool-button" href="about.html">About</a>
             <a class="cool-button" href="gallery.html">Gallery</a>
-            <button class="cool-button" type="button" disabled title="Work in progress">WIP</button>
+            <a class="cool-button" href="fanart.html">Fan Arts</a>
             <a class="cool-button" href="albums.html" aria-current="page">Albums</a>
         </nav>
         <hr class="divider">
         <div class="main-layout">
             <main id="albums-container" class="posts-section" data-albums data-source="albums.json" aria-live="polite"><p class="empty-state">Loading discography…</p></main>
             <aside class="sidebar glass-box tech-corners">
-                <section class="sidebar-block" aria-labelledby="work-status"><h2 id="work-status" class="sidebar-title">Work status</h2><div class="progress-wrapper" role="progressbar" aria-label="Work status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><div class="progress-bar" style="--progress: 0%"></div></div><p class="status-text">Random Stuff.</p></section>
+                <section class="sidebar-block" aria-labelledby="terminal"><h2 id="terminal" class="sidebar-title">Terminal</h2><div class="message-window" data-random-message data-source="sidebar-messages.json" aria-live="polite"><div class="terminal-output"><div class="terminal-history"><p class="terminal-command"><span class="terminal-prompt" aria-hidden="true">&gt;</span><span class="message-window-text">Meow</span></p></div><form class="terminal-form"><label class="sr-only" for="terminal-input">Terminal command</label><span class="terminal-prompt" aria-hidden="true">&gt;</span><input id="terminal-input" class="terminal-input" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="awaiting input"></form></div></div></section>
                 <hr class="divider sidebar-divider">
                 <section class="sidebar-block" aria-labelledby="appearance-settings"><h2 id="appearance-settings" class="sidebar-title">Appearance</h2><div class="sidebar-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">☀ Light theme</button><button id="motion-toggle" class="theme-toggle" type="button" aria-pressed="false">Disable animations</button></div></section>
                 <hr class="divider sidebar-divider">
