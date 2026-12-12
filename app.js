@@ -124,17 +124,19 @@ const TERMINAL_ROUTES = {
 };
 
 const TERMINAL_EASTER_EGGS = new Map([
-    ["papyrus, i burnt the water", "sans how the fuck did you burn the water?"],
+    ["papyrus i burnt the water", "sans how the fuck did you burn the water?"],
     ["ultrakill", "mankind is dead. blood is fuel. hell is full."],
     ["konami", "↑ ↑ ↓ ↓ ← → ← → B A"],
     ["lumi", "meow :3 *purrs*"],
     ["zeri", "too rich kitty"],
     ["nicu", ":3"],
     ["anna", "nya~"],
+    ["ana", "hey, my name's spelled 'anna' >:(
     ["rm -rf /", "nice try."],
     ["rickroll", "never gonna give you up, never gonna let you down~"],
     ["he sacrificed", "THE ROOOK!!!"],
     ["en passant", "is this even legal??"],
+    ["boobs", "squishy :3"],
 ]);
 
 const appendTerminalEntry = (history, className, text) => {
