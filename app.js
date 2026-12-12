@@ -131,7 +131,7 @@ const TERMINAL_EASTER_EGGS = new Map([
     ["zeri", "too rich kitty"],
     ["nicu", ":3"],
     ["anna", "nya~"],
-    ["ana", "hey, my name's spelled 'anna' >:(
+    ["ana", "hey, my name's spelled 'anna' >:("],
     ["rm -rf /", "nice try."],
     ["rickroll", "never gonna give you up, never gonna let you down~"],
     ["he sacrificed", "THE ROOOK!!!"],
